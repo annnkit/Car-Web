@@ -1,10 +1,5 @@
 from django.db import models
 # Model is a base class that we 
-from config.media import StoredImageField, safe_media_path
-
-def car_image_upload_to(instance, filename):
-    return safe_media_path('cars', filename)
-
 class Car(models.Model):
 
     STATUS_CHOICES = [
@@ -25,12 +20,7 @@ class Car(models.Model):
 
     description = models.TextField()
     service_record = models.TextField(blank=True)
-    image_url = StoredImageField(
-        upload_to=car_image_upload_to,
-        max_length=255,
-        blank=True,
-        null=True,
-    )
+    image_url = models.URLField(blank=True)
 
     status = models.CharField(
         max_length=20,
