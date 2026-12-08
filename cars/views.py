@@ -1,4 +1,5 @@
 from rest_framework import generics, viewsets, status
+from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.decorators import action
 from django.db import transaction
@@ -14,13 +15,14 @@ class AvailableCarListView(generics.ListAPIView):
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        return Car.objects.filter(is_available=True)
+        return Car.objects.filter(status='available').order_by('-created_at')
 
 
 class AdminCarViewSet(viewsets.ModelViewSet):
 
     serializer_class = CarSerializer
     permission_classes = [IsAuthenticated, IsAdminRole]
+    parser_classes = [JSONParser, MultiPartParser, FormParser]
 
     queryset = Car.objects.all().order_by('-created_at')
 

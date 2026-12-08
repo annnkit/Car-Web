@@ -57,16 +57,16 @@ class PurchaseCarView(APIView):
         )
 
 class AdminSoldCarsView(generics.ListAPIView):
-    permission_classes = [IsADirectoryError, IsAdminRole]
-    serilaizer_class = SoldCarSerializer
+    permission_classes = [IsAuthenticated, IsAdminRole]
+    serializer_class = SoldCarSerializer
 
-    def get_quertyset(self):
+    def get_queryset(self):
         return (
-            Car.objects.filter(status = 'sold').prefetch_related(
+            Car.objects.filter(status='sold').prefetch_related(
                 Prefetch(
                     'orders',
-                    queryset = Orders.objects.selct_related('buyer').order_by('-purchase_date', '-id'),
-                    to_attr = 'latest_orders'
+                    queryset=Orders.objects.select_related('buyer').order_by('-purchase_date', '-id'),
+                    to_attr='latest_orders'
                 )
             )
             .order_by('-created_at')
