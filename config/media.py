@@ -29,7 +29,7 @@ class StoredImageFieldFile(ImageFieldFile):
         if self._is_remote():
             return self.name
         return super().url
-
+    
 
 class StoredImageField(models.ImageField):
     attr_class = StoredImageFieldFile
